@@ -31,6 +31,18 @@ await fetchCompareBrokeragePlan(
 
 `COMPARE_BROKERAGE_PLAN_API_PATH` is path-only (`/orders/v2/compare_brokerage_plan`); your app should use the same origin/base URL as your API.
 
+## Use locally from app / web (no npm publish)
+
+From a sibling folder (e.g. `Desktop/nubra-mobile-app` next to `Desktop/shared-core`), add to `package.json`:
+
+```json
+"@pranjal/shared-core": "file:../shared-core"
+```
+
+Then install (`yarn` or `npm install`). The `prepare` script builds `dist/` automatically. After you change `shared-core` source, run `npm run build` inside `shared-core` (or rely on your editor) and reload the app.
+
+**React Native:** point Metro `watchFolders` at `../shared-core` so the bundler sees the linked package (already done in this repo’s mobile demo wiring if you copied it).
+
 ## Develop
 
 ```bash
