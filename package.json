@@ -1,7 +1,7 @@
 {
   "name": "@pranjal/shared-core",
-  "version": "0.1.0",
-  "description": "Shared helpers, constants, and services for app and web",
+  "version": "0.2.0",
+  "description": "Brokerage comparison: types, constants, helpers, and portable compare-brokerage API client",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,

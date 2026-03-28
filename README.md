@@ -1,6 +1,6 @@
 # @pranjal/shared-core
 
-Shared **constants**, **helpers**, and **services** consumed by mobile app and web.
+Brokerage comparison **types**, **constants**, **helpers**, **portable service** (`fetchCompareBrokeragePlan`), and **error mapping** for web and mobile.
 
 ## Install
 
@@ -12,11 +12,24 @@ npm install @pranjal/shared-core
 
 ```ts
 import {
-  APP_NAME,
-  nonEmptyString,
-  fetchJson,
+  fetchCompareBrokeragePlan,
+  mapUiSegmentToApi,
+  buildCompareBrokerageViewModel,
+  getBrokerageComparisonErrorMessage,
+  COMPARE_BROKERAGE_PLAN_API_PATH,
 } from '@pranjal/shared-core';
+
+// Web (axios example)
+await fetchCompareBrokeragePlan(
+  { segment: 'OPT', brokerCode: 'DHAN', tradeQty: 12 },
+  {
+    request: (path) =>
+      axiosClient.get(path).then((r) => r.data),
+  },
+);
 ```
+
+`COMPARE_BROKERAGE_PLAN_API_PATH` is path-only (`/orders/v2/compare_brokerage_plan`); your app should use the same origin/base URL as your API.
 
 ## Develop
 
@@ -26,12 +39,11 @@ npm run build
 npm run check
 ```
 
-## Publish (npm)
+## Publish
 
-1. Change the `name` in `package.json` to `@<your-npm-username>/shared-core` if yours differs.
-2. Bump `version` (semver).
-3. `npm login` then `npm publish --access public`.
+1. Set `"name"` to `@<your-npm-username>/shared-core` if needed.
+2. Bump `version`, then `npm login` and `npm publish --access public`.
 
 ## GitHub
 
-Create a public repo and push this folder. Do not commit `node_modules/` or `dist/` is optional — CI can build before publish, or commit `dist/` for git installs.
+Push this repo publicly; do not commit `node_modules/`. `dist/` is gitignored — `npm publish` runs `build` via `prepublishOnly`.
